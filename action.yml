@@ -27,6 +27,18 @@ inputs:
   disable_fastforwards:
     description: 'Does not merge the branch if no files have been changed'
     required: false
+  max_threads:
+    description: 'Concurrent merges per batch. Keep low to avoid GitHub secondary rate limits'
+    required: false
+    default: '1'
+  batch_delay:
+    description: 'Seconds to wait between batches'
+    required: false
+    default: '1.5'
+  max_retries:
+    description: 'Retries per request when GitHub rate limits it'
+    required: false
+    default: '5'
 runs:
   using: 'docker'
   image: 'Dockerfile'
